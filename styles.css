@@ -1,0 +1,492 @@
+/* ==============================================
+   Isekai Me — Light-Novel Cover Styles
+   ============================================== */
+
+:root {
+    --bg-deep: #0a0a0f;
+    --bg-cover: #12121a;
+    --gold: #c9a84c;
+    --gold-bright: #f0d060;
+    --gold-dim: #8a7030;
+    --purple-dark: #1a1028;
+    --purple-mid: #3d1f6e;
+    --purple-accent: #7b3fd4;
+    --red-accent: #c0392b;
+    --text-primary: #e8e0d0;
+    --text-dim: #9a9080;
+    --card-bg: rgba(20, 15, 35, 0.85);
+    --card-border: rgba(201, 168, 76, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-deep);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(123, 63, 212, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 100%, rgba(192, 57, 43, 0.06) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    font-family: 'Crimson Text', Georgia, serif;
+    color: var(--text-primary);
+}
+
+/* ---- Cover Container ---- */
+.cover-container {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0 40px;
+}
+
+/* ---- Decorative Borders ---- */
+.border-top,
+.border-bottom {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--gold-dim) 15%,
+        var(--gold) 30%,
+        var(--gold-bright) 50%,
+        var(--gold) 70%,
+        var(--gold-dim) 85%,
+        transparent 100%
+    );
+    border-radius: 2px;
+    opacity: 0.7;
+}
+
+/* ---- LN Cover Card ---- */
+.ln-cover {
+    position: relative;
+    width: 100%;
+    background: var(--bg-cover);
+    background-image:
+        linear-gradient(180deg, rgba(26, 16, 40, 0.9) 0%, rgba(18, 18, 26, 0.95) 30%, rgba(18, 18, 26, 0.98) 100%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(201, 168, 76, 0.015) 2px,
+            rgba(201, 168, 76, 0.015) 4px
+        );
+    border: 2px solid var(--card-border);
+    border-radius: 6px;
+    padding: 32px 28px 28px;
+    box-shadow:
+        0 0 60px rgba(123, 63, 212, 0.15),
+        0 0 120px rgba(0, 0, 0, 0.5),
+        inset 0 0 80px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.ln-cover.rolling {
+    transform: scale(0.96);
+    box-shadow:
+        0 0 30px rgba(123, 63, 212, 0.08),
+        0 0 60px rgba(0, 0, 0, 0.3);
+}
+
+.ln-cover.fresh {
+    animation: coverReveal 0.6s ease-out;
+}
+
+@keyframes coverReveal {
+    0% {
+        transform: scale(0.92);
+        opacity: 0;
+        filter: blur(8px);
+    }
+    60% {
+        transform: scale(1.02);
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Spine shadow */
+.spine-shadow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+    border-radius: 4px 0 0 4px;
+    pointer-events: none;
+}
+
+/* ---- Volume Badge ---- */
+.volume-badge {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: var(--red-accent);
+    color: #fff;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(192, 57, 43, 0.4);
+    z-index: 2;
+}
+
+/* ---- Series Label ---- */
+.series-label {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+}
+
+/* ---- Main Title ---- */
+.ln-title {
+    text-align: center;
+    font-family: 'Cinzel Decorative', 'Uncial Antiqua', serif;
+    font-weight: 900;
+    font-size: 1.55rem;
+    line-height: 1.35;
+    color: var(--gold-bright);
+    text-shadow:
+        0 0 20px rgba(240, 208, 96, 0.4),
+        0 2px 4px rgba(0, 0, 0, 0.6);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease;
+}
+
+/* ---- Subtitle ---- */
+.ln-subtitle {
+    text-align: center;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    padding: 0 8px;
+    transition: color 0.3s ease;
+}
+
+/* ---- Protagonist Card ---- */
+.protagonist-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 18px 16px 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle at 50% 0%,
+        rgba(123, 63, 212, 0.08) 0%,
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+.card-header {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    text-shadow: 0 0 8px rgba(201, 168, 76, 0.25);
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+.stat-value {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    transition: color 0.3s ease;
+}
+
+.cheat-skill {
+    color: #e8a0f0;
+    text-shadow: 0 0 8px rgba(180, 100, 220, 0.3);
+    font-style: italic;
+}
+
+/* ---- Companions ---- */
+.companions-section {
+    margin-bottom: 16px;
+}
+
+.companions-header {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px rgba(201, 168, 76, 0.25);
+}
+
+.companions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.companion-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(20, 15, 35, 0.5);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-radius: 3px;
+    padding: 10px 14px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.companion-card:hover {
+    border-color: rgba(201, 168, 76, 0.4);
+    background: rgba(30, 22, 50, 0.6);
+}
+
+.companion-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+    filter: drop-shadow(0 0 4px rgba(201, 168, 76, 0.3));
+}
+
+.companion-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.companion-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.05em;
+}
+
+.companion-desc {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+/* ---- Author Credit ---- */
+.author-credit {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+/* ---- Button ---- */
+.button-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.isekai-button {
+    position: relative;
+    background: linear-gradient(135deg, var(--purple-mid) 0%, #5a2da0 50%, var(--purple-mid) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 16px 40px;
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 10px rgba(240, 208, 96, 0.4);
+    box-shadow:
+        0 4px 20px rgba(123, 63, 212, 0.3),
+        0 0 40px rgba(123, 63, 212, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.25s ease;
+    overflow: hidden;
+    outline: none;
+}
+
+.isekai-button:hover {
+    background: linear-gradient(135deg, #4d28a0 0%, #6b3ac0 50%, #4d28a0 100%);
+    border-color: var(--gold-bright);
+    box-shadow:
+        0 6px 30px rgba(123, 63, 212, 0.5),
+        0 0 60px rgba(123, 63, 212, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.isekai-button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow:
+        0 2px 10px rgba(123, 63, 212, 0.3),
+        0 0 20px rgba(123, 63, 212, 0.1);
+    transition: all 0.1s ease;
+}
+
+.isekai-button.spinning .button-text {
+    animation: textSpin 0.5s ease-in-out;
+}
+
+@keyframes textSpin {
+    0% { transform: rotateX(0); opacity: 1; }
+    40% { transform: rotateX(90deg); opacity: 0; }
+    60% { transform: rotateX(-90deg); opacity: 0; }
+    100% { transform: rotateX(0); opacity: 1; }
+}
+
+.button-sparkle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: transparent;
+}
+
+.isekai-button.sparkling .button-sparkle {
+    animation: sparkleBurst 0.6s ease-out;
+}
+
+@keyframes sparkleBurst {
+    0% {
+        background: radial-gradient(circle at 50% 50%, rgba(240, 208, 96, 0.6) 0%, transparent 50%);
+        opacity: 1;
+    }
+    100% {
+        background: radial-gradient(circle at 50% 50%, rgba(240, 208, 96, 0) 0%, transparent 100%);
+        opacity: 0;
+    }
+}
+
+.button-hint {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-dim);
+    opacity: 0.7;
+}
+
+/* ---- Content transition ---- */
+.fade-out {
+    animation: fadeOut 0.25s ease-in forwards;
+}
+
+.fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+    .ln-cover {
+        padding: 24px 16px 20px;
+    }
+
+    .ln-title {
+        font-size: 1.25rem;
+    }
+
+    .ln-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .stat-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .stat-value {
+        text-align: left;
+    }
+
+    .isekai-button {
+        padding: 14px 28px;
+        font-size: 0.95rem;
+    }
+}

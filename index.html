@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isekai Me — Ridiculous Light-Novel Protagonist Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cover-container">
+        <!-- Decorative border flourishes -->
+        <div class="border-top"></div>
+        <div class="border-bottom"></div>
+
+        <!-- Light Novel Cover -->
+        <div class="ln-cover" id="lnCover">
+            <!-- Spine shadow -->
+            <div class="spine-shadow"></div>
+
+            <!-- Volume badge -->
+            <div class="volume-badge">VOL. 1</div>
+
+            <!-- Series label -->
+            <div class="series-label">ISEKAI ME</div>
+
+            <!-- Main title -->
+            <h1 class="ln-title" id="lnTitle">I Was a Bored Office Worker<br>and Now I'm the Demon Lord's<br>Accountant</h1>
+
+            <!-- Subtitle / tagline -->
+            <p class="ln-subtitle" id="lnSubtitle">A ridiculous tale of spreadsheets,<br>dark magic, and accidental world domination</p>
+
+            <!-- Protagonist card -->
+            <div class="protagonist-card" id="protagonistCard">
+                <div class="card-glow"></div>
+                <div class="card-header">✦ PROTAGONIST ✦</div>
+                <div class="card-content">
+                    <div class="stat-row">
+                        <span class="stat-label">Fantasy Name</span>
+                        <span class="stat-value" id="fantasyName">Aldric Shadowmere</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Former Life</span>
+                        <span class="stat-value" id="earthJob">Office Worker</span>
+                    </div>
+                    <div class="stat-row cheat-row">
+                        <span class="stat-label">Cheat Skill</span>
+                        <span class="stat-value cheat-skill" id="cheatSkill">Excel Manipulation: Can rewrite reality by editing spreadsheets</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Companions section -->
+            <div class="companions-section" id="companionsSection">
+                <div class="companions-header">✦ PARTY MEMBERS ✦</div>
+                <div class="companions-grid" id="companionsGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Author credit -->
+            <div class="author-credit">Written by the Gods of Absurdity</div>
+        </div>
+
+        <!-- Button area -->
+        <div class="button-area">
+            <button class="isekai-button" id="isekaiButton" onclick="getIsekai()">
+                <span class="button-text">⚡ Get Isekai'd ⚡</span>
+                <span class="button-sparkle"></span>
+            </button>
+            <p class="button-hint">Click to re-roll your ridiculous destiny</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
